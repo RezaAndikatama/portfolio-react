@@ -17,11 +17,10 @@ export const translations = {
       cta: "Lihat karya saya",
     },
     services: {
-      introLabel: "About",
+      introLabel: "TENTANG SAYA",
       introText:
         "Membangun produk digital yang tidak hanya menarik secara visual, tetapi juga tangguh secara teknis. Berpengalaman mengembangkan aplikasi web berbasis microservices dan sistem operasional menggunakan React, Laravel, serta Docker. Dengan fondasi UI/UX dan Quality Assurance, saya menjembatani kebutuhan pengguna dan stabilitas sistem dalam setiap baris kode.",
-      label: "Keahlian",
-      heading: "Layanan Saya",
+      skillsLabel: "KEAHLIAN",
       items: [
         {
           title: "Web Developer",
@@ -92,8 +91,6 @@ export const translations = {
       introText:
         "Building digital products that are visually refined and technically resilient. Experienced in developing microservices-based web applications and operational systems using React, Laravel, and Docker. Backed by a strong foundation in UI/UX and Quality Assurance, I bridge user needs and system reliability in every line of code.",
       skillsLabel: "EXPERTISE",
-      label: "What I Do",
-      heading: "My Expertise",
       items: [
         {
           title: "Web Developer",
