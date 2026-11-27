@@ -11,19 +11,22 @@ export const translations = {
     },
     hero: {
       headingLine1: "Web Developer,",
-      headingLine2: "Front-end & UI/UX Designer.",
+      headingLine2: "UI/UX Designer & QA.",
       subheading: "Berbasis di Jakarta",
-      bio: "Hi, saya Reza Andikatama. Fresh graduate S1 Sistem Informasi Universitas Bina Sarana Informatika yang saat ini mencari kesempatan karir profesional di bidang Web Development.",
+      bio: "Hi, saya Reza Andikatama. Fresh graduate S1 Sistem Informasi Universitas Bina Sarana Informatika yang saat ini mencari kesempatan karir profesional di bidang Web Development, UI/UX & Quality Assurance.",
       cta: "Lihat karya saya",
     },
     services: {
+      introLabel: "About",
+      introText:
+        "Membangun produk digital yang tidak hanya menarik secara visual, tetapi juga tangguh secara teknis. Berpengalaman mengembangkan aplikasi web berbasis microservices dan sistem operasional menggunakan React, Laravel, serta Docker. Dengan fondasi UI/UX dan Quality Assurance, saya menjembatani kebutuhan pengguna dan stabilitas sistem dalam setiap baris kode.",
       label: "Keahlian",
       heading: "Layanan Saya",
       items: [
         {
-          title: "Front-End Developer",
-          desc: "Mengubah desain antarmuka menjadi code untuk web dari nol menggunakan TailwindCSS dan React dengan responsive.",
-          tags: ["Laravel", "React", "Bootstrap", "Tailwind CSS"],
+          title: "Web Developer",
+          desc: "Mengembangkan web modern dari awal dengan fokus pada performa, kerapian kode, dan tampilan responsif berbasis Laravel, PHP, React, Tailwind, serta Bootstrap.",
+          tags: ["Laravel", "PHP", "React", "Bootstrap", "Tailwind CSS"],
         },
         {
           title: "UI/UX Design",
@@ -79,19 +82,23 @@ export const translations = {
     },
     hero: {
       headingLine1: "Web Developer,",
-      headingLine2: "Front-end & UI/UX Designer.",
+      headingLine2: "UI/UX Designer & QA.",
       subheading: "Based in Jakarta",
-      bio: "Hi, I'm Reza Andikatama. I'm a fresh graduate with a Bachelor's degree in Information Systems from Bina Sarana Informatika University, currently seeking professional career opportunities in Web Development.",
+      bio: "Hi, I'm Reza Andikatama. I'm a fresh graduate with a Bachelor's degree in Information Systems from Bina Sarana Informatika University, currently seeking professional career opportunities in Web Development, UI/UX & Quality Assurance.",
       cta: "See my works",
     },
     services: {
+      introLabel: "About",
+      introText:
+        "Building digital products that are visually refined and technically resilient. Experienced in developing microservices-based web applications and operational systems using React, Laravel, and Docker. Backed by a strong foundation in UI/UX and Quality Assurance, I bridge user needs and system reliability in every line of code.",
+      skillsLabel: "EXPERTISE",
       label: "What I Do",
-      heading: "My Services",
+      heading: "My Expertise",
       items: [
         {
-          title: "Front-End Developer",
-          desc: "Translate design to code for applications from scratch using Tailwind, Bootstrap, React, and Build Responsive Website.",
-          tags: ["Laravel", "React", "Bootstrap", "Tailwind CSS"],
+          title: "Web Developer",
+          desc: "Crafting clean, responsive web applications from scratch turning design concepts into functional reality using Laravel, PHP, React, Tailwind, and Bootstrap.",
+          tags: ["Laravel", "PHP", "React", "Bootstrap", "Tailwind CSS"],
         },
         {
           title: "UI/UX Design",

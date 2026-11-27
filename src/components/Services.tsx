@@ -1,20 +1,6 @@
-import type { ReactNode } from "react";
-import { Code2, PenTool, ShieldCheck } from "lucide-react";
 import { useInView } from "../hooks/useInView";
 import { useLanguage } from "../context/LanguageContext";
 import { translations } from "../data/translations";
-
-// Icon lucide-react untuk tiap layanan: Front-End (Code2), UI/UX (PenTool), QA (ShieldCheck)
-const SERVICE_ICONS = [Code2, PenTool, ShieldCheck];
-
-function CardDecorator({ children }: { children: ReactNode }) {
-  return (
-    <div aria-hidden className="relative mx-auto size-16 md:size-20 [mask-image:radial-gradient(ellipse_50%_50%_at_50%_50%,#000_70%,transparent_100%)]">
-      <div className="absolute inset-0 [--border:black] dark:[--border:white] bg-[linear-gradient(to_right,var(--border)_1px,transparent_1px),linear-gradient(to_bottom,var(--border)_1px,transparent_1px)] bg-[size:12px_12px] opacity-10" />
-      <div className="bg-gray-50 dark:bg-cardDark absolute inset-0 m-auto flex size-10 md:size-12 items-center justify-center border-t border-l border-gray-300 dark:border-white/20">{children}</div>
-    </div>
-  );
-}
 
 export default function Services() {
   const { ref, isInView } = useInView();
@@ -22,46 +8,59 @@ export default function Services() {
   const t = translations[language].services;
 
   return (
-    <section id="services" ref={ref} aria-labelledby="services-title" className="py-20 md:py-28 px-6 bg-white dark:bg-darkbg transition-colors duration-300">
-      <div className="max-w-5xl mx-auto">
-        {/* Header — fade + slide dari bawah */}
-        <div className={`text-center mb-12 md:mb-16 transition-all duration-700 ease-out ${isInView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"}`}>
-          <p className="font-mono text-primary font-semibold tracking-wider mb-2">{t.label}</p>
-          <h2 id="services-title" className="font-serif text-3xl md:text-4xl font-semibold uppercase text-gray-900 dark:text-white">
-            {t.heading}
-          </h2>
+    <section id="services" ref={ref} aria-labelledby="services-title" className="py-24 md:py-32 px-6 bg-white dark:bg-darkbg transition-colors duration-300">
+      <div className="max-w-6xl mx-auto">
+        {/* BAGIAN 1: INTRO */}
+        <div
+          className={`grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-8 pb-16 md:pb-20 border-b border-gray-200 dark:border-white/10 transition-all duration-700 ease-out ${isInView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"}`}
+        >
+          {/* Label Kiri (3 Kolom) */}
+          <div className="md:col-span-3">
+            <span className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-primary">{t.introLabel}</span>
+          </div>
+
+          {/* Paragraf Intro Kanan (9 Kolom) */}
+          <div className="md:col-span-9">
+            <p id="services-title" className="font-sans text-xl sm:text-2xl md:text-[26px] font-normal leading-[1.55] tracking-tight text-gray-900 dark:text-gray-100">
+              {t.introText}
+            </p>
+          </div>
         </div>
 
-        <div className="mx-auto grid max-w-sm gap-6 *:text-center md:max-w-full md:grid-cols-3">
-          {t.items.map((item, index) => {
-            const Icon = SERVICE_ICONS[index];
-            return (
+        {/* BAGIAN 2: KEAHLIAN / SERVICES */}
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-8 pt-16 md:pt-20">
+          {/* Label Kiri (3 Kolom) */}
+          <div className={`md:col-span-3 transition-all duration-700 delay-150 ease-out ${isInView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"}`}>
+            <span className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-primary">{t.skillsLabel}</span>
+          </div>
+
+          {/* Grid 3 Kolom Keahlian di Sisi Kanan (9 Kolom) */}
+          <div className="md:col-span-9 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-12">
+            {t.items.map((item, index) => (
               <div
                 key={item.title}
-                className={`group bg-gray-50 dark:bg-cardDark rounded-2xl p-6 md:p-8 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg ${isInView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"}`}
+                className={`group pt-6 border-t border-gray-200 dark:border-white/15 hover:border-primary dark:hover:border-primary transition-all duration-500 ease-out ${isInView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"}`}
                 style={{
-                  transitionDelay: isInView ? `${index * 120}ms` : "0ms",
-                  transitionDuration: "700ms",
-                  transitionTimingFunction: "ease-out",
+                  transitionDelay: isInView ? `${(index + 1) * 150}ms` : "0ms",
                 }}
               >
-                <CardDecorator>
-                  <Icon className="size-5 md:size-6 text-primary" aria-hidden />
-                </CardDecorator>
+                {/* Judul Role */}
+                <h3 className="font-serif text-lg md:text-xl font-semibold text-gray-900 dark:text-white group-hover:text-primary transition-colors duration-300">{item.title}</h3>
 
-                <h3 className="font-serif mt-6 text-lg md:text-xl font-semibold text-gray-900 dark:text-white">{item.title}</h3>
+                {/* Deskripsi */}
                 <p className="mt-3 text-sm text-gray-600 dark:text-gray-400 leading-relaxed">{item.desc}</p>
 
-                <div className="flex flex-wrap justify-center gap-2 mt-5">
+                {/* Subtle Tags */}
+                <div className="flex flex-wrap gap-1.5 mt-5">
                   {item.tags.map((tag) => (
-                    <span key={tag} className="font-mono text-[10px] font-semibold text-primary bg-primary/10 px-2.5 py-1 rounded-full">
+                    <span key={tag} className="font-mono text-[11px] text-gray-500 dark:text-gray-400 bg-gray-100 dark:bg-white/5 px-2.5 py-0.5 rounded">
                       {tag}
                     </span>
                   ))}
                 </div>
               </div>
-            );
-          })}
+            ))}
+          </div>
         </div>
       </div>
     </section>
