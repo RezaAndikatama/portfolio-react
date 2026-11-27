@@ -29,6 +29,8 @@ export default function Navbar() {
   const [isDark, setIsDark] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState("hero");
+  const [isVisible, setIsVisible] = useState(true);
+
   const { language, toggleLanguage } = useLanguage();
   const t = translations[language].nav;
 
@@ -38,6 +40,36 @@ export default function Navbar() {
       setIsDark(true);
     }
   }, []);
+
+  // Sembunyikan navbar saat sedang di-scroll, munculkan kembali saat berhenti scroll
+  useEffect(() => {
+    let scrollTimeout: ReturnType<typeof setTimeout>;
+
+    const handleScroll = () => {
+      // Tetap tampil jika posisi mentok di paling atas (<= 20px) atau menu mobile sedang dibuka
+      if (window.scrollY <= 20 || isMenuOpen) {
+        setIsVisible(true);
+        return;
+      }
+
+      // Langsung sembunyikan saat gerakan scroll terdeteksi
+      setIsVisible(false);
+
+      // Reset timer setiap kali scroll masih berlangsung
+      clearTimeout(scrollTimeout);
+
+      // Munculkan kembali setelah berhenti scroll selama 350ms
+      scrollTimeout = setTimeout(() => {
+        setIsVisible(true);
+      }, 350);
+    };
+
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+      clearTimeout(scrollTimeout);
+    };
+  }, [isMenuOpen]);
 
   const toggleTheme = () => {
     if (isDark) {
@@ -86,10 +118,10 @@ export default function Navbar() {
   };
 
   return (
-    <header className="fixed top-0 left-0 w-full z-50 p-4 transition-all duration-300">
+    <header className={`fixed top-0 left-0 w-full z-50 p-4 transition-transform duration-300 ease-in-out ${isVisible ? "translate-y-0" : "-translate-y-full"}`}>
       <nav aria-label="Main Navigation" className="max-w-7xl mx-auto glass-nav rounded-2xl px-6 py-3 transition-all duration-300 relative">
         <div className="flex items-center justify-between">
-          {/* Logo — kiri (Sudah dilengkapi SVG Logo dinamis) */}
+          {/* Logo — kiri */}
           <a href="#hero" className="flex items-center gap-2.5 text-xl font-bold text-gray-900 dark:text-white tracking-tight relative group flex-shrink-0">
             <Logo className="h-7 w-auto text-gray-900 dark:text-white group-hover:text-primary transition-colors" />
             <span className="absolute -bottom-1 left-0 w-full h-[2px] bg-primary scale-x-0 group-hover:scale-x-100 transition-transform origin-left"></span>
