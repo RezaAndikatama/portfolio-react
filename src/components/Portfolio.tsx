@@ -37,7 +37,7 @@ export default function Portfolio() {
     document.body.style.overflow = "";
   };
 
-  const categories = ["All", "Web App", "UI/UX", "Certification"];
+  const categories = ["All", "Web App", "UI/UX", "QA Testing", "Certification"];
   const filteredPortfolios = activeFilter === "All" ? portfolios : portfolios.filter((item) => item.category === activeFilter);
 
   return (

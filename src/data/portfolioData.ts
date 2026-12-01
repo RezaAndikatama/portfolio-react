@@ -28,6 +28,9 @@ import lms2 from "../assets/lms2.png";
 import noka1 from "../assets/noka1.png";
 import noka2 from "../assets/noka2.png";
 import noka3 from "../assets/noka3.png";
+import authTestcase from "../assets/auth-testcase.png";
+import trxTestcase from "../assets/trx-testcase.png";
+import invTestcase from "../assets/inv-testcase.png";
 import sertifikatKKP from "../assets/sertifikatKKP.png";
 import sertifikatBNSP from "../assets/sertifikatBNSP.png";
 import sertifikatTOEFL from "../assets/sertifikatTOEFL.png";
@@ -79,6 +82,7 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
       { id: "postman", name: "Postman", icon: "bx bx-server" },
       { id: "manual", name: "Manual Test", icon: "bx bx-check-shield" },
       { id: "owasp", name: "OWASP ZAP", icon: "bx bx-radar" },
+      { id: "jira", name: "Jira", icon: "devicon-jira-plain" },
     ],
   },
 ];
@@ -198,6 +202,17 @@ export const portfolios: PortfolioItem[] = [
   },
   {
     id: 5,
+    title: "Blackbox & Security Test Case - Sistem Operasional BTM",
+    img: authTestcase,
+    desc: "Menyusun dan mengeksekusi dokumen pengujian perangkat lunak menggunakan metode Blackbox Testing pada Sistem Operasional Bengkel Manufaktur PT Briliant Teknik Mandiri. Pengujian mencakup 13 skenario terstruktur pada modul Autentikasi & Kontrol Akses Sesi, Manajemen Transaksi Work Order, serta Manajemen Stok Inventory guna memastikan seluruh fungsionalitas berjalan sesuai spesifikasi sebelum rilis produksi.",
+    problem:
+      "Mencegah terjadinya bug kritikal pada pencatatan biaya transaksi dan stok bahan baku, sekaligus memastikan sistem memiliki validasi input yang ketat serta memblokir akses ilegal (unauthorized access) ke halaman dashboard tanpa sesi login aktif.",
+    techStack: ["Blackbox Testing", "Test Case Design", "Negative Testing", "Access Control", "Manual QA"],
+    images: [authTestcase, trxTestcase, invTestcase],
+    category: "QA Testing",
+  },
+  {
+    id: 6,
     title: "Sertifikat Magang Kementerian Kelautan dan Perikanan",
     img: sertifikatKKP,
     desc: "Sertifikat pencapaian penyelesaian magang sebagai Junior Web Developer.",
@@ -207,7 +222,7 @@ export const portfolios: PortfolioItem[] = [
     category: "Certification",
   },
   {
-    id: 6,
+    id: 7,
     title: "Sertifikat BNSP",
     img: sertifikatBNSP,
     desc: "Sertifikat Kompetensi Software Development.",
@@ -217,7 +232,7 @@ export const portfolios: PortfolioItem[] = [
     category: "Certification",
   },
   {
-    id: 7,
+    id: 8,
     title: "Sertifikat IT Bootcamp Software Development",
     img: sertifikatIT,
     desc: "Sertifikat Bootcamp Software Development.",
@@ -227,7 +242,7 @@ export const portfolios: PortfolioItem[] = [
     category: "Certification",
   },
   {
-    id: 8,
+    id: 9,
     title: "Sertifikat TOEFL Prediction English Test",
     img: sertifikatTOEFL,
     desc: "Sertifikat Kompetensi Software Development.",
@@ -237,13 +252,13 @@ export const portfolios: PortfolioItem[] = [
     category: "Certification",
   },
   {
-    id: 9,
+    id: 10,
     title: "Sertifikat Web Development",
     img: sertifikatDicoding,
     desc: "Sertifikat belajar pengembangan web.",
     problem: "Belajar fundamental web programming",
     techStack: ["Semantic HTML", "Bootstrap", "TailwindCSS", "Javascript", "Layouting"],
-    images: [sertifikatTOEFL],
+    images: [sertifikatDicoding],
     category: "Certification",
   },
 ];
