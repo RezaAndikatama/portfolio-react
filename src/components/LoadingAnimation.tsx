@@ -1,74 +1,84 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useState } from "react";
+import { cn } from "@/lib/utils";
+import { Progress } from "./ui/8bit-progress";
 
-export const KineticTypographyLoader = () => {
-  const loaderTextRef = useRef<HTMLHeadingElement>(null);
+const DEFAULT_TIPS = ["Starting engine...", "Loading projects & case studies...", "All test cases: PASSED!", "Rendering interface...", "System ready. Welcome to Reza's Portfolio!"];
 
-  // Anda bisa mengganti kata-katanya di sini!
-  const words = ["HELLO", "WELCOME TO", "MY PORTFOLIO"];
+export interface LoadingScreenProps extends React.ComponentProps<"div"> {
+  title?: string;
+  tips?: string[];
+  progress?: number;
+  showPercentage?: boolean;
+  tipInterval?: number;
+  autoProgress?: boolean;
+  autoProgressDuration?: number;
+}
+
+export const KineticTypographyLoader = ({ className, title = "LOADING", tips = DEFAULT_TIPS, progress = 0, showPercentage = true, tipInterval = 1200, autoProgress = true, autoProgressDuration = 2500, ...props }: LoadingScreenProps) => {
+  const [currentTipIndex, setCurrentTipIndex] = useState(0);
+  const [internalProgress, setInternalProgress] = useState(autoProgress ? 0 : progress);
 
   useEffect(() => {
-    const loaderText = loaderTextRef.current;
-    if (!loaderText) return;
-
-    let currentWordIndex = 0;
-    let animationTimeout: ReturnType<typeof setTimeout>;
-    let wordCycleTimeout: ReturnType<typeof setTimeout>;
-
-    function animateWord() {
-      const word = words[currentWordIndex];
-      loaderText!.innerHTML = ""; // Bersihkan kata sebelumnya
-
-      const chars = word.split("").map((char, index) => {
-        const span = document.createElement("span");
-        span.className = "char";
-        span.innerHTML = char === " " ? "&nbsp;" : char;
-
-        const fromX = (Math.random() - 0.5) * 800;
-        const fromY = (Math.random() - 0.5) * 800;
-        const fromZ = (Math.random() - 0.5) * 800;
-        const fromRotX = (Math.random() - 0.5) * 360;
-        const fromRotY = (Math.random() - 0.5) * 360;
-
-        span.style.setProperty("--transform-from", `translate3d(${fromX}px, ${fromY}px, ${fromZ}px) rotateX(${fromRotX}deg) rotateY(${fromRotY}deg)`);
-        span.style.animationName = "fly-in";
-        span.style.animationDelay = `${index * 0.04}s`;
-        span.style.animationPlayState = "running";
-
-        loaderText!.appendChild(span);
-        return span;
-      });
-
-      animationTimeout = setTimeout(() => {
-        chars.forEach((span, index) => {
-          const toX = (Math.random() - 0.5) * 800;
-          const toY = (Math.random() - 0.5) * 800;
-          const toZ = (Math.random() - 0.5) * 800;
-          const toRotX = (Math.random() - 0.5) * 360;
-          const toRotY = (Math.random() - 0.5) * 360;
-
-          span.style.setProperty("--transform-to", `translate3d(${toX}px, ${toY}px, ${toZ}px) rotateX(${toRotX}deg) rotateY(${toRotY}deg)`);
-          span.style.animationName = "fly-out";
-          span.style.animationDelay = `${(chars.length - index) * 0.04}s`;
-        });
-      }, 2000); // Waktu tulisan diam sebelum menghilang
-
-      wordCycleTimeout = setTimeout(() => {
-        currentWordIndex = (currentWordIndex + 1) % words.length;
-        animateWord();
-      }, 3000); // Jeda sebelum memuat kata berikutnya
+    if (!autoProgress) {
+      setInternalProgress(progress);
+      return;
     }
 
-    animateWord();
+    setInternalProgress(0);
+    const step = 5;
+    const steps = 100 / step;
+    const intervalTime = autoProgressDuration / steps;
 
-    return () => {
-      clearTimeout(animationTimeout);
-      clearTimeout(wordCycleTimeout);
-    };
-  }, []);
+    const timer = setInterval(() => {
+      setInternalProgress((prev) => {
+        const next = prev + step;
+        if (next >= 100) {
+          clearInterval(timer);
+          return 100;
+        }
+        return next;
+      });
+    }, intervalTime);
+
+    return () => clearInterval(timer);
+  }, [autoProgress, autoProgressDuration, progress]);
+
+  useEffect(() => {
+    if (tips.length === 0) return;
+
+    const tipTimer = setInterval(() => {
+      setCurrentTipIndex((prev) => (prev + 1) % tips.length);
+    }, tipInterval);
+
+    return () => clearInterval(tipTimer);
+  }, [tips, tipInterval]);
+
+  const displayProgress = autoProgress ? internalProgress : progress;
 
   return (
-    <div className="flex items-center justify-center [perspective:1000px]">
-      <h1 ref={loaderTextRef} className="text-3xl sm:text-5xl md:text-7xl font-extrabold text-primary font-serif uppercase tracking-widest whitespace-nowrap [transform-style:preserve-3d]"></h1>
+    <div className={cn("w-full max-w-lg px-6 flex flex-col items-center justify-center gap-6", className)} {...props}>
+      {/* Title */}
+      <h2 className={cn("retro text-lg md:text-2xl text-center text-gray-900 dark:text-white tracking-wider", "animate-pulse")}>{title}</h2>
+
+      {/* Progress section */}
+      <div className="w-full max-w-md space-y-3">
+        {showPercentage && (
+          <div className="flex justify-between items-center">
+            <span className="retro text-[10px] text-primary">SYSTEM BOOT</span>
+            <span className="retro text-xs text-gray-600 dark:text-gray-400">{Math.round(displayProgress)}%</span>
+          </div>
+        )}
+        <Progress value={displayProgress} variant="retro" progressBg="bg-primary" className="h-5" />
+      </div>
+
+      {/* Tips section */}
+      {tips.length > 0 && (
+        <div className="w-full max-w-md min-h-14 flex items-center justify-center">
+          <p className="retro text-[10px] md:text-xs text-center text-gray-500 dark:text-gray-400 leading-relaxed">{tips[currentTipIndex]}</p>
+        </div>
+      )}
     </div>
   );
 };
+
+export default KineticTypographyLoader;

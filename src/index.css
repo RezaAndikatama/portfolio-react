@@ -54,3 +54,8 @@
     transform: var(--transform-to);
   }
 }
+
+/* Tambahkan di bagian bawah src/index.css */
+.retro {
+  font-family: "Press Start 2P", monospace;
+}
