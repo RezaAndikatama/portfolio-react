@@ -10,10 +10,10 @@ export const translations = {
       contact: "Kontak",
     },
     hero: {
-      headingLine1: "Web Developer,",
-      headingLine2: "UI/UX Designer & QA.",
+      headingLine1: "Web Developer",
+      headingLine2: "& Quality Assurance",
       subheading: "Berbasis di Jakarta",
-      bio: "Hi, saya Reza Andikatama. Fresh graduate S1 Sistem Informasi Universitas Bina Sarana Informatika yang saat ini mencari kesempatan karir profesional di bidang Web Development, UI/UX & Quality Assurance.",
+      bio: "Hi, saya Reza Andikatama. Fresh graduate S1 Sistem Informasi Universitas Bina Sarana Informatika yang saat ini mencari kesempatan karir profesional di bidang Web Development & Quality Assurance.",
       cta: "Lihat karya saya",
     },
     services: {
@@ -80,10 +80,10 @@ export const translations = {
       contact: "Contact",
     },
     hero: {
-      headingLine1: "Web Developer,",
-      headingLine2: "UI/UX Designer & QA.",
+      headingLine1: "Web Developer",
+      headingLine2: "& Quality Assurance",
       subheading: "Based in Jakarta",
-      bio: "Hi, I'm Reza Andikatama. I'm a fresh graduate with a Bachelor's degree in Information Systems from Bina Sarana Informatika University, currently seeking professional career opportunities in Web Development, UI/UX & Quality Assurance.",
+      bio: "Hi, I'm Reza Andikatama. I'm a fresh graduate with a Bachelor's degree in Information Systems from Bina Sarana Informatika University, currently seeking professional career opportunities in Web Development & Quality Assurance.",
       cta: "See my works",
     },
     services: {
